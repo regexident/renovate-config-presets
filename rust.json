@@ -1,0 +1,26 @@
+{
+  "extends": ["local>regexident/renovate-config-presets"],
+  "packageRules": [
+    {
+      "description": "skip cargo deps that are explicitly pinned with '='",
+      "matchDepTypes": [
+        "dependencies",
+        "dev-dependencies",
+        "build-dependencies"
+      ],
+      "allowedVersions": "!/^=/"
+    },
+    {
+      "description": "upgrade cargo-binstall monthly and auto-merge after a 14-day release-age buffer",
+      "extends": ["schedule:monthly"],
+      "groupName": "cargo-binstall",
+      "groupSlug": "cargo-binstall",
+      "matchPackageNames": ["cargo-binstall"],
+      "minimumReleaseAge": "14 days",
+      "automerge": true,
+      "automergeType": "branch",
+      "updateNotScheduled": false,
+      "internalChecksFilter": "strict"
+    }
+  ]
+}
